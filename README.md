@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/harness.png" alt="Harness icon: a glowing heart inside a protective cage" width="160"></p>
+<p align="center"><img src=".github/harness-flow.svg" alt="Claude Code, OpenAI Codex, Gemini CLI and Antigravity enter through CLAUDE.md, AGENTS.md and GEMINI.md into one harness, which provides the policy, the skills start, grill-me and wrap, the wiki, GitHub Issues and the release flow develop, pull request, main and version tag." width="100%"></p>
 
 # harness
 
@@ -9,7 +9,7 @@ Shared assistant harness for Claude Code, OpenAI Codex, Gemini CLI and Antigravi
 - **One policy for every client.** `AGENTS_GUIDE.md` holds the shared rules; `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` only point to it and to the project's own `PROJECT_GUIDE.md`.
 - **Three skills.** `start` orients a session, `grill-me` settles decisions and opens issues, `wrap` verifies and saves work on `develop`. They live in `.agents/skills/`; Claude Code adapters in `.claude/skills/` delegate to them.
 - **A public wiki as the only project memory.** `.wiki/` holds current state, requirements and decisions (newest first), never personal state. Open work is GitHub Issues only.
-- **Releases through pull requests.** `main` is protected and holds the latest release; work happens on `develop`; a release is a pull request `develop` → `main`, merged with a merge commit and tagged.
+- **Releases through pull requests.** `develop` is the default branch and shows the current state; `main` holds released versions only. A release is a pull request `develop` → `main`, merged with a merge commit and tagged.
 - **Store listings** for the Microsoft Store and Google Play, kept field by field in the wiki and updated with every release.
 
 ## Adopt or update

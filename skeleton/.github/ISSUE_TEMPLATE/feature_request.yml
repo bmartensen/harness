@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an idea that makes <product> more useful.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: <One sentence on what the product is, and what it deliberately is not.>
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: The situation or problem, rather than a specific solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: How it could work. Products you know that solve it well are welcome.

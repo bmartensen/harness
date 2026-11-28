@@ -4,7 +4,7 @@ The current state of the harness. Open work is in [GitHub Issues](https://github
 
 ## Release
 
-**Harness 1.1**, tag `v1.1` on `main` (milestone [1.1](https://github.com/bmartensen/harness/milestone/2)): a uniform label set with its sync ([#3](https://github.com/bmartensen/harness/issues/3)). 1.0 was the first version, extracted from My Audio ([#1](https://github.com/bmartensen/harness/issues/1)).
+**Harness 2.0**, tag `v2.0` on `main` (milestone [2.0](https://github.com/bmartensen/harness/milestone/3)): `develop` as default branch with `main` for releases only ([#6](https://github.com/bmartensen/harness/issues/6)), private repositories in the rules ([#7](https://github.com/bmartensen/harness/issues/7)) and Claude Code attribution turned off by a settings starter ([#8](https://github.com/bmartensen/harness/issues/8)). 1.1 added the uniform label set ([#3](https://github.com/bmartensen/harness/issues/3)); 1.0 was the first version, extracted from My Audio ([#1](https://github.com/bmartensen/harness/issues/1)).
 
 ## Implemented state
 

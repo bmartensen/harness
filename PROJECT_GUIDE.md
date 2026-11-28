@@ -11,6 +11,10 @@ What is specific to the harness repository. The shared policy is `AGENTS_GUIDE.m
 ## Issue Labels
 - Harness labels only (`.wiki/repository-rules.md#issues`); no project labels.
 
+## Repository
+- Visibility: public. Branch protection: enforced as in `.wiki/repository-rules.md#repository-settings`.
+- Push owners: any, so forks work.
+
 ## Builds and Releases
 - There is nothing to build. Checks and the publishing steps are in `.wiki/development.md`.
 - The version is the `Harness version` line in `.agents/harness.md`, raised on `develop` together with the `CHANGELOG.md` entry. Tags are `v<major>.<minor>` (e.g. `v1.0`); a minor version changes harness-owned files compatibly, a major version needs project action beyond copying.

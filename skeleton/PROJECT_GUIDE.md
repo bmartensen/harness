@@ -1,0 +1,22 @@
+# Project Guide
+
+What is specific to <product>. The shared policy is `AGENTS_GUIDE.md`; this guide adds to it and states deliberate deviations with their reason. Keep it short: knowledge belongs in `.wiki/`, open work in GitHub Issues.
+
+## Product Direction
+- <What the product is, for whom, and what it deliberately is not.>
+- <Priorities: what comes first when goals conflict.>
+- <Platforms and technology: primary and secondary targets, frameworks, what is undecided.>
+
+## Issue Labels
+- Harness labels: `bug`, `enhancement`, `documentation`, `development` (see `.wiki/repository-rules.md#issues`).
+- Project labels: <e.g. `android` – Android only, `windows` – Windows only>.
+
+## Builds and Releases
+- Build, test and publishing commands: `.wiki/development.md`.
+- <Where the version is kept and how it is raised, e.g. a build properties file.>
+
+## Additional Rules
+- <Project rules beyond the harness, or "None".>
+
+## Deviations from AGENTS_GUIDE.md
+- <A rule of the harness this project does not follow, the rule that applies instead, and why; or "None".>

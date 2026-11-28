@@ -1,0 +1,23 @@
+name: Bug report
+description: A harness rule, skill or adoption step does not work as described.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Harness version
+      description: The "Harness version" line in .agents/harness.md.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Assistant client
+      description: Claude Code, OpenAI Codex, Gemini CLI, Antigravity or another, with its version if known.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened
+      description: The file or step involved, what you expected and what happened instead.
+    validations:
+      required: true

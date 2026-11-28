@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a rule, skill or convention for the harness.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: The harness stays generic and small. A proposal works best when it has proven itself in a repository first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: The situation in a repository that the harness does not handle well yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: How the harness could handle it, and which files it would change.

@@ -1,6 +1,6 @@
 # Harness
 
-**Harness version: 1.0**
+**Harness version: 1.1**
 
 This repository uses the shared assistant harness from [github.com/bmartensen/harness](https://github.com/bmartensen/harness): one policy for several assistant clients, canonical skills, a public wiki as the only project memory, GitHub Issues as the only list of open work, and releases from `develop` to `main` through pull requests. The harness is copied in at a tagged version; the line above records which one. This file is harness-owned, so an update replaces it and with it the recorded version.
 
@@ -28,12 +28,12 @@ AGENTS_GUIDE.md AGENTS.md CLAUDE.md GEMINI.md .agents/README.md .agents/harness.
 
 ## Adopting the harness
 
-Run these steps on `develop` in a clean working tree, from Git Bash, a POSIX shell or PowerShell. Replace the URL by a fork's when adopting from a fork, and `v1.0` by the version to adopt. Nothing is committed until the result has been reviewed.
+Run these steps on `develop` in a clean working tree, from Git Bash, a POSIX shell or PowerShell. Replace the URL by a fork's when adopting from a fork, and `v1.1` by the version to adopt. Nothing is committed until the result has been reviewed.
 
 1. Fetch the tagged version without adding a remote or tags:
 
    ```sh
-   git fetch https://github.com/bmartensen/harness refs/tags/v1.0
+   git fetch https://github.com/bmartensen/harness refs/tags/v1.1
    ```
 
 2. Copy the harness-owned files (the list above) from it. This overwrites files of the same name, such as an existing `AGENTS.md` or `.claude/skills/start`, so move their project-specific rules into `PROJECT_GUIDE.md` in step 4:
@@ -57,23 +57,23 @@ Run these steps on `develop` in a clean working tree, from Git Bash, a POSIX she
    - `.wiki/README.md`: the existing wiki pages next to the harness pages.
    - An existing page that covers a starter under another name (e.g. `product-requirements.md` next to the new `app-requirements.md`) is merged into the starter's name, because the harness rules and skills refer to it; delete the other one.
    - Move a backlog page in the wiki to GitHub Issues (one issue per change still worth making) and delete the page. Remove skills the harness replaces, e.g. old `start`/`quit` copies in `.codex/skills/` or `.claude/skills/`.
-5. Set up GitHub as in [repository rules](../.wiki/repository-rules.md#repository-settings): `develop`, the protection of `main`, merge commits only, labels and milestones.
-6. Review everything with `git status` and `git diff --staged`, stage the project-owned files, and commit on `develop` (through `wrap` or on explicit request), e.g. "Adopt harness 1.0".
+5. Set up GitHub as in [repository rules](../.wiki/repository-rules.md#repository-settings): `develop`, the protection of `main`, merge commits only and milestones. Then run the [label sync](../.wiki/repository-rules.md#label-sync) for the harness labels and the project labels from `PROJECT_GUIDE.md`.
+6. Review everything with `git status` and `git diff --staged`, stage the project-owned files, and commit on `develop` (through `wrap` or on explicit request), e.g. "Adopt harness 1.1".
 
 ## Updating to a newer version
 
 1. Read the harness's `CHANGELOG.md` for the versions in between. It names changes that need project action, such as a new skeleton page or a removed harness file.
-2. Fetch the new version (here `v1.1`) and see what an update would change, including any local edits to harness-owned files that it would discard:
+2. Fetch the new version (here `v1.2`) and see what an update would change, including any local edits to harness-owned files that it would discard:
 
    ```sh
-   git fetch https://github.com/bmartensen/harness refs/tags/v1.1
+   git fetch https://github.com/bmartensen/harness refs/tags/v1.2
    git diff HEAD FETCH_HEAD -- <harness-owned list of the new version>
    ```
 
    The list is in `.agents/harness.md` of the new version: `git show FETCH_HEAD:.agents/harness.md`.
 3. Replace the harness-owned files with `git checkout FETCH_HEAD -- <the same list>`. Remove files the changelog says the new version no longer has (`git rm <path>`).
-4. Apply project actions named in the changelog by hand; skeleton changes never overwrite project-owned files.
-5. Review with `git diff --staged` and commit on `develop`, e.g. "Update harness to 1.1".
+4. Apply project actions named in the changelog by hand, such as the [label sync](../.wiki/repository-rules.md#label-sync); skeleton changes never overwrite project-owned files.
+5. Review with `git diff --staged` and commit on `develop`, e.g. "Update harness to 1.2".
 
 ## Credits
 

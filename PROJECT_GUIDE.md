@@ -9,7 +9,7 @@ What is specific to the harness repository. The shared policy is `AGENTS_GUIDE.m
 - No runtime and no script: adoption and updates are documented Git steps, so the harness works wherever Git runs.
 
 ## Issue Labels
-- Harness labels only: `bug`, `enhancement`, `documentation`, `development` (see `.wiki/repository-rules.md#issues`).
+- Harness labels only (`.wiki/repository-rules.md#issues`); no project labels.
 
 ## Builds and Releases
 - There is nothing to build. Checks and the publishing steps are in `.wiki/development.md`.

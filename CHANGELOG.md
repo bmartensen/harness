@@ -2,6 +2,12 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 1.1
+
+- A uniform label set: `bug`, `enhancement`, `documentation`, `development` and `accessibility`, each with a fixed color and description, and a label sync that creates or corrects them without deleting anything ([repository rules](.wiki/repository-rules.md#label-sync)).
+- Project labels are listed in `PROJECT_GUIDE.md` with color and description and synced the same way.
+- **Project action:** run the label sync once; list existing project labels in `PROJECT_GUIDE.md` as a table.
+
 ## 1.0
 
 - First version, extracted from My Audio: `AGENTS_GUIDE.md` with the pointer files `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`, the skills `start`, `wrap` and `grill-me` with Claude Code adapters, and the wiki rule pages collaboration, interface text, repository rules, publication checks and store listings.

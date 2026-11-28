@@ -4,7 +4,7 @@ The current state of the harness. Open work is in [GitHub Issues](https://github
 
 ## Release
 
-**Harness 1.0**, tag `v1.0` on `main` (milestone [1.0](https://github.com/bmartensen/harness/milestone/1), [#1](https://github.com/bmartensen/harness/issues/1)): the first version, extracted from My Audio.
+**Harness 1.1**, tag `v1.1` on `main` (milestone [1.1](https://github.com/bmartensen/harness/milestone/2)): a uniform label set with its sync ([#3](https://github.com/bmartensen/harness/issues/3)). 1.0 was the first version, extracted from My Audio ([#1](https://github.com/bmartensen/harness/issues/1)).
 
 ## Implemented state
 

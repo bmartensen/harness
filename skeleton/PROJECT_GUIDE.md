@@ -8,8 +8,11 @@ What is specific to <product>. The shared policy is `AGENTS_GUIDE.md`; this guid
 - <Platforms and technology: primary and secondary targets, frameworks, what is undecided.>
 
 ## Issue Labels
-- Harness labels: `bug`, `enhancement`, `documentation`, `development` (see `.wiki/repository-rules.md#issues`).
-- Project labels: <e.g. `android` – Android only, `windows` – Windows only>.
+The harness labels are in `.wiki/repository-rules.md#issues`. Project labels, synced the same way (`.wiki/repository-rules.md#label-sync`):
+
+| Label | Color | Description |
+|---|---|---|
+| <e.g. `android`> | <e.g. `3ddc84`> | <e.g. Android only> |
 
 ## Builds and Releases
 - Build, test and publishing commands: `.wiki/development.md`.

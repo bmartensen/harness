@@ -12,7 +12,7 @@ One assistant setup for every repository of the maintainer and anyone who adopts
 - **Skills:** `start`, `wrap` and `grill-me` in `.agents/skills/`, Claude Code adapters in `.claude/skills/`, and `.agents/README.md` with the client matrix and discovery paths.
 - **Wiki rules:** the harness-owned pages collaboration, interface text, repository rules (branches and releases, issues, ticket first, changelog, verification, repository settings), publication checks and store listings. The wiki is public and holds no personal state.
 - **Skeleton:** starters for `PROJECT_GUIDE.md`, `CHANGELOG.md`, the wiki index, current work, requirements, decisions (reverse-chronological, dated groups), development, issue forms, and Microsoft Store and Google Play pages.
-- **GitHub conventions:** issue forms, the labels `bug`, `enhancement`, `documentation` and `development`, a milestone per planned version, `main` protected (pull requests only, admins included, no required approval), merge commits only, `develop` for work.
+- **GitHub conventions:** issue forms, the labels `bug`, `enhancement`, `documentation`, `development` and `accessibility` with fixed colors and descriptions and a sync that never deletes, project labels in `PROJECT_GUIDE.md`, a milestone per planned version, `main` protected (pull requests only, admins included, no required approval), merge commits only, `develop` for work.
 
 ## Adoption and updates
 

@@ -17,7 +17,17 @@ Commit and push permission rules are in [AGENTS_GUIDE.md](../AGENTS_GUIDE.md). U
 
 Open work, feature requests and bug reports are GitHub Issues, never a backlog page in the wiki. Issue forms for bug reports and feature requests are in `.github/ISSUE_TEMPLATE/`. Issues describe changes to the codebase and its state (features, bugs, technical work), never tests or measurements to perform; tests belong to the work on an issue, and lasting findings (coverage, known limits) go to [current work](current-work.md), never logs of single runs. A deviation from agreed behavior noticed while using the product is a bug issue.
 
-- **Labels:** `bug`, `enhancement`, `documentation` and `development` (build, tests, tooling and repository) in every repository; `PROJECT_GUIDE.md` lists the project's own labels, e.g. per platform or area.
+- **Labels:** every repository has the harness labels below, with these colors and descriptions, so issues look and filter the same everywhere. `PROJECT_GUIDE.md` lists the project's own labels (e.g. per platform or area) in the same form. GitHub's other default labels may stay; the harness does not rely on them.
+
+  | Label | Color | Description |
+  |---|---|---|
+  | `bug` | `d73a4a` | Something isn't working |
+  | `enhancement` | `a2eeef` | New feature or request |
+  | `documentation` | `0075ca` | Improvements or additions to documentation |
+  | `development` | `bfd4f2` | Build, tests, tooling and repository |
+  | `accessibility` | `f143ab` | Barrier affecting people with disabilities |
+
+  The [label sync](#label-sync) creates missing labels and corrects color and description of existing ones; it never deletes a label.
 - **Milestones:** one per planned version (e.g. `1.0`, or `0.10.x` when every build raises the patch version). It groups the version's issues and summarizes its agreed decisions in its description.
 - Agreed behavior still goes to [requirements](app-requirements.md) and decisions to [decisions](decisions.md); an issue links them instead of repeating them.
 
@@ -50,9 +60,20 @@ gh repo edit --default-branch main --enable-merge-commit --enable-squash-merge=f
 # protect main: pull requests without required approval, also for admins, no force pushes or deletion
 gh api -X PUT repos/{owner}/{repo}/branches/main/protection -F enforce_admins=true -F "required_pull_request_reviews[required_approving_review_count]=0" -F required_status_checks=null -F restrictions=null -F allow_force_pushes=false -F allow_deletions=false
 
-# the harness label (GitHub creates bug, enhancement and documentation by default)
-gh label create development --description "Build, tests, tooling and repository" --color BFD4F2
-
 # a milestone per planned version
 gh api repos/{owner}/{repo}/milestones -f title=1.0 -f description="<goal of the version>"
 ```
+
+### Label sync
+
+Run after adopting the harness, after an update whose changelog asks for it, and after changing the project labels in `PROJECT_GUIDE.md`. Each line creates the label or updates an existing one, in a POSIX shell and in PowerShell alike:
+
+```sh
+gh label create bug --color d73a4a --description "Something isn't working" --force
+gh label create enhancement --color a2eeef --description "New feature or request" --force
+gh label create documentation --color 0075ca --description "Improvements or additions to documentation" --force
+gh label create development --color bfd4f2 --description "Build, tests, tooling and repository" --force
+gh label create accessibility --color f143ab --description "Barrier affecting people with disabilities" --force
+```
+
+Then the same line for every project label from `PROJECT_GUIDE.md`. `gh label list` shows the result; a label that is in neither list is removed only by hand, after checking the issues that use it.

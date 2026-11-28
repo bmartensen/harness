@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/harness.png" alt="Harness icon: a glowing heart inside a protective cage" width="160"></p>
+
 # harness
 
 Shared assistant harness for Claude Code, OpenAI Codex, Gemini CLI and Antigravity: one policy, canonical skills, wiki rules, GitHub conventions and a release workflow. A repository adopts it by copying a tagged version and records which version it uses.

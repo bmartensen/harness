@@ -2,6 +2,15 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 2.0
+
+- `develop` is the default branch, so visitors see the current state, and issues close when their work reaches `develop`; their milestone names the release. `develop` is protected against force pushes and deletion.
+- `main` holds released versions only: besides release pull requests it takes only `Follow-up <version>: <change>` pull requests for content published from `main` that needs the finished release. Documentation and wiki changes stay on `develop`.
+- Every project has a version, websites included.
+- Private repositories are covered by the rules: branch protection by convention where the plan offers none, and optional push owners. Both go into the new Repository section of `PROJECT_GUIDE.md` instead of a deviation.
+- New project-owned starter `.claude/settings.json`: turns off Claude Code's commit and pull request attribution, which `AGENTS_GUIDE.md` forbids.
+- **Project action:** set `develop` as default branch and protect it ([repository settings](.wiki/repository-rules.md#repository-settings)). Add the Repository section from `skeleton/PROJECT_GUIDE.md` and move deviations about branch protection or a push allowlist into it. Copy `skeleton/.claude/settings.json`, or merge its `attribution` into an existing `.claude/settings.json`. A project without versions introduces one.
+
 ## 1.1
 
 - A uniform label set: `bug`, `enhancement`, `documentation`, `development` and `accessibility`, each with a fixed color and description, and a label sync that creates or corrects them without deleting anything ([repository rules](.wiki/repository-rules.md#label-sync)).

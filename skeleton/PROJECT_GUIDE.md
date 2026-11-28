@@ -14,9 +14,13 @@ The harness labels are in `.wiki/repository-rules.md#issues`. Project labels, sy
 |---|---|---|
 | <e.g. `android`> | <e.g. `3ddc84`> | <e.g. Android only> |
 
+## Repository
+- Visibility: <public, or private>. Branch protection: <enforced as in `.wiki/repository-rules.md#repository-settings`, or by convention because the plan offers none for private repositories>.
+- Push owners: <any, so forks work; or the GitHub owners every push URL must belong to, e.g. `https://github.com/<owner>/` and `git@github.com:<owner>/`>.
+
 ## Builds and Releases
 - Build, test and publishing commands: `.wiki/development.md`.
-- <Where the version is kept and how it is raised, e.g. a build properties file.>
+- <Where the version is kept and how it is raised, e.g. a build properties file. Every project has one, websites included.>
 
 ## Additional Rules
 - <Project rules beyond the harness, or "None".>

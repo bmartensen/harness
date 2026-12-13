@@ -2,6 +2,10 @@
 
 Newest dated group first. Entries describe choices that currently govern the harness, each with its reason; detailed rules belong in the pages they govern. A superseded decision is folded into its replacement.
 
+## 2026-12-13
+
+- **Rename `grill-me` skill to `decide` (2.1):** Antigravity ships a built-in `/grill-me` slash command ("Interview me to align on a plan."), which caused two `/grill-me` entries in its command menu; picking the built-in bypassed the harness's wiki-first workflow, decision recording and issue creation. Renaming the harness skill to `decide` across all clients (Antigravity, Gemini CLI, OpenAI Codex and Claude Code) removes the collision — none of the four clients has a built-in `/decide` or `$decide` command — and gives the three harness skills one uniform imperative-verb pattern (`start`, `decide`, `wrap`) without needing a prefix (#11).
+
 ## 2026-11-28
 
 - **`develop` is the default branch, `main` holds releases (2.0):** visitors of a repository see `main` by default, so documentation and wiki changes were merged into `main` early in pull requests without a version (my-audio, dice-app, the harness), against the rule that `main` changes only through releases. With `develop` as default branch the current state is visible at once and `main` stays the released state. `Closes #<n>` then closes an issue when its work reaches `develop`, which is accepted: the milestone shows the release. `develop` is protected against force pushes and deletion because it is what visitors see. The only other pull request into `main` is `Follow-up <version>: <change>` for content published from `main` that needs the finished release (e.g. GitHub Pages download links to the release assets). It is a major version because every repository has to change its GitHub settings.

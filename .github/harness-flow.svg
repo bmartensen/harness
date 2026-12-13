@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 440" width="1290" height="440" role="img" aria-labelledby="title desc">
   <title id="title">How the harness works</title>
-  <desc id="desc">Four assistants, Claude Code, OpenAI Codex, Gemini CLI and Antigravity, enter through CLAUDE.md, AGENTS.md and GEMINI.md into one harness. The harness provides the policy, the skills start, grill-me and wrap, the wiki as project memory, GitHub Issues with labels, and a release flow from develop through a pull request to main and a version tag.</desc>
+  <desc id="desc">Four assistants, Claude Code, OpenAI Codex, Gemini CLI and Antigravity, enter through CLAUDE.md, AGENTS.md and GEMINI.md into one harness. The harness provides the policy, the skills start, decide and wrap, the wiki as project memory, GitHub Issues with labels, and a release flow from develop through a pull request to main and a version tag.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -148,7 +148,7 @@
     </g>
     <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#8aa4bf">
       <text x="858" y="111">AGENTS_GUIDE.md</text>
-      <text x="1068" y="111">start · grill-me · wrap</text>
+      <text x="1068" y="111">start · decide · wrap</text>
       <text x="858" y="206">.wiki/ project memory</text>
       <text x="1068" y="206">open work · labels</text>
     </g>

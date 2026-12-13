@@ -14,7 +14,7 @@ for p in $(sed -n '/^```text$/{n;p;q}' .agents/harness.md); do test -e "$p" || e
 list=$(sed -n '/^```text$/{n;p;q}' .agents/harness.md); grep -cF "git checkout FETCH_HEAD -- $list" .agents/harness.md
 
 # Claude Code adapters repeat the canonical name and description
-for s in start wrap grill-me; do diff <(sed -n '1,4p' .agents/skills/$s/SKILL.md) <(sed -n '1,4p' .claude/skills/$s/SKILL.md) || echo "adapter differs: $s"; done
+for s in start wrap decide; do diff <(sed -n '1,4p' .agents/skills/$s/SKILL.md) <(sed -n '1,4p' .claude/skills/$s/SKILL.md) || echo "adapter differs: $s"; done
 
 # no secrets in history or tree
 gitleaks git --redact .

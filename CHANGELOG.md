@@ -2,6 +2,12 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 2.1
+
+- The `grill-me` skill is renamed to `decide` across all clients (`.agents/skills/decide` and `.claude/skills/decide`), so the three skills form a uniform verb set (`start`, `decide`, `wrap`) and no longer collide with Antigravity's built-in `/grill-me` slash command.
+- [Publication checks](.wiki/publication-checks.md) explicitly lists `.claude/settings.json` among the harness files that may be published, so project-specific release audits can allow it without guessing.
+- **Project action:** remove the replaced skill directories (`git rm -r .agents/skills/grill-me .claude/skills/grill-me`), and update project-specific publication audit scripts to allow `.claude/settings.json` if they reject client config files outside skill entrypoints.
+
 ## 2.0
 
 - `develop` is the default branch, so visitors see the current state, and issues close when their work reaches `develop`; their milestone names the release. `develop` is protected against force pushes and deletion.

@@ -7,12 +7,10 @@ Product knowledge and durable decisions for <product>. Open work, feature reques
 | [Current work](current-work.md) | Implemented state, verification and limits |
 | [Requirements](app-requirements.md) | Agreed product behavior and explicit exclusions |
 | [Decisions](decisions.md) | Durable choices and reasons, newest first |
-| [Development](development.md) | Build, test and verification commands, publishing |
-| [Collaboration](collaboration.md) | Conduct, credits, assistants and privacy (harness) |
-| [Repository rules](repository-rules.md) | Branches, releases, issues, changelog and verification (harness) |
-| [Interface text](interface-text.md) | Checklist for labels, menus and dialogs (harness) |
-| [Publication checks](publication-checks.md) | Audit before publishing source (harness) |
-| [Store listings](store-listings.md) | Rules for store pages and their release step (harness) |
-| <[Topic](topic.md)> | <purpose> |
+| [Development](development.md) | Checks, release and publish runbooks |
+| [Collaboration](collaboration.md) | Conduct, credits, assistants and privacy (harness Core) |
+| [Repository rules](repository-rules.md) | Branches, releases, issues, changelog and verification (harness Core) |
+| [Publication checks](publication-checks.md) | Audit before publishing source (harness Core) |
+| <[Enabled module or topic](topic.md)> | <purpose; e.g. optional harness modules from `PROJECT_GUIDE.md`> |
 
-Policy: [AGENTS_GUIDE.md](../AGENTS_GUIDE.md) and [PROJECT_GUIDE.md](../PROJECT_GUIDE.md). Shared skills and harness version: [.agents](../.agents/README.md). Version history: [changelog](../CHANGELOG.md).
+Policy: [AGENTS.md](../AGENTS.md) and [PROJECT_GUIDE.md](../PROJECT_GUIDE.md). Shared skills and harness version: [.agents](../.agents/README.md). Version history: [changelog](../CHANGELOG.md).

@@ -14,7 +14,7 @@ Cut and verify a versioned release anchored to an immutable tag `v<version>` on 
    - Raise the version where `PROJECT_GUIDE.md` specifies.
    - Finalize `CHANGELOG.md` (`## <version>`, concise user-visible summary) and `.wiki/current-work.md`.
    - Run the project-specific release preparation steps in `.wiki/development.md#release` and `.agents/extensions/release.md` (e.g., building release artifacts/packages/masters, updating store *What's new* entries when the `store-listings` module is enabled, running trial checks). Do not upload or publish externally.
-3. **Verify and audit.** Run the checks in `.wiki/development.md#checks` and the source audit in `.wiki/publication-checks.md` (file inventory, Gitleaks history and tree scans, review for personal state). Report exact results and scope; stop if any check fails.
+3. **Verify and audit.** Run the checks in `.wiki/development.md#checks`. For public repositories, source exports or configured scanners, also run `.wiki/publication-checks.md` (file inventory, Gitleaks history and tree scans, review for personal state). Report exact results and scope, including any scanner that is unavailable; stop if a check fails.
 4. **Confirmation gate (before Git release actions).** Summarize `v<version>`, changelog entry, prepared artifacts, verification results, and every push URL of the target remote (`git remote get-url --push --all <remote>`). Wait for explicit user confirmation before committing, pushing, opening/merging the PR or tagging.
 5. **Cut the release (only after confirmation).**
    - Commit the release preparation on `develop` and push (`git push <remote> develop:develop`).

@@ -2,6 +2,15 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 3.0
+
+- **Lean Core policy in `AGENTS.md`:** `AGENTS_GUIDE.md` is folded directly into a concise, non-redundant `AGENTS.md` (~30 lines) covering universal Core rules only; `CLAUDE.md` and `GEMINI.md` import `@AGENTS.md` and `@PROJECT_GUIDE.md`. Antigravity and OpenAI Codex load the Core policy immediately without an extra file read.
+- **Core plus optional harness modules:** `interface-text` (`.wiki/interface-text.md`), `store-listings` (`.wiki/store-listings.md` plus starters moved to `skeleton-modules/store-listings/.wiki/`) and `signing-and-devices` (`.wiki/signing-and-devices.md`, extracted from the former policy) are now opt-in harness modules listed in `PROJECT_GUIDE.md` under `## Harness` instead of mandatory Core ballast.
+- **Update-safe project extensibility:** `.wiki/development.md` defines standardized `Checks`, `Release` and `Publish` runbooks, and each harness skill reads optional project-owned hooks from `.agents/extensions/<skill>.md` (never overwritten by updates).
+- **Streamlined `start`, `decide` and `wrap`:** `start` gives a compact delta-only briefing with an optional `#issue`/topic focus argument; `decide` trims boilerplate, scopes web research and produces execution-ready issues (scope, non-goals, acceptance criteria); `wrap` scales proportionally, adds `/wrap checkpoint`, treats missing tickets at commit time as a brief note and fixes the stale v2.0 report wording (`Closes #<n>` closes on push to `develop`).
+- **New `release` and `publish` skills:** `release` prepares version, changelog, wiki and artifacts on `develop`, runs checks, merges `Release <version>` into `main`, tags `v<version>` and syncs back into `develop` without going live; `publish` distributes an already-tagged `v<version>` to project-defined targets in `.wiki/development.md#publish` (automated CLI commands or guided manual checklists) with explicit confirmation before every external action.
+- **Project action:** remove `AGENTS_GUIDE.md` (`git rm AGENTS_GUIDE.md`); check out the new 3.0 Core list (including `release` and `publish` skills and adapters); add the `## Harness` section from `skeleton/PROJECT_GUIDE.md` listing only the optional modules this repository needs (`interface-text`, `store-listings`, `signing-and-devices`), remove unused module files (`git rm` any unenabled `.wiki/interface-text.md` or `.wiki/store-listings.md`), and check out `.wiki/signing-and-devices.md` if needed; update `PROJECT_GUIDE.md` and `.wiki/README.md` references from `AGENTS_GUIDE.md` to `AGENTS.md`; structure `.wiki/development.md` into `Checks`, `Release` and `Publish` sections.
+
 ## 2.1
 
 - The `grill-me` skill is renamed to `decide` across all clients (`.agents/skills/decide` and `.claude/skills/decide`), so the three skills form a uniform verb set (`start`, `decide`, `wrap`) and no longer collide with Antigravity's built-in `/grill-me` slash command.

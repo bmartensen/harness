@@ -4,17 +4,17 @@ The current state of the harness. Open work is in [GitHub Issues](https://github
 
 ## Release
 
-**Harness 2.1**, tag `v2.1` on `main` (milestone [2.1](https://github.com/bmartensen/harness/milestone/4)): renames the `grill-me` skill to `decide` across all clients to avoid colliding with Antigravity's built-in `/grill-me` ([#11](https://github.com/bmartensen/harness/issues/11)) and clarifies `.claude/settings.json` in publication checks ([#10](https://github.com/bmartensen/harness/issues/10)). **2.0** (milestone [2.0](https://github.com/bmartensen/harness/milestone/3)): `develop` as default branch with `main` for releases only ([#6](https://github.com/bmartensen/harness/issues/6)), private repositories in the rules ([#7](https://github.com/bmartensen/harness/issues/7)) and Claude Code attribution turned off by a settings starter ([#8](https://github.com/bmartensen/harness/issues/8)). 1.1 added the uniform label set ([#3](https://github.com/bmartensen/harness/issues/3)); 1.0 was the first version, extracted from My Audio ([#1](https://github.com/bmartensen/harness/issues/1)).
+**Harness 3.0**, tag `v3.0` on `main` (milestone [3.0](https://github.com/bmartensen/harness/milestone/5)): folds `AGENTS_GUIDE.md` into a lean Core `AGENTS.md` and splits app-specific guidance into optional modules (`interface-text`, `store-listings`, `signing-and-devices`) ([#13](https://github.com/bmartensen/harness/issues/13)), streamlines `start`, `decide` and `wrap` with project-owned `.agents/extensions/<skill>.md` hooks ([#14](https://github.com/bmartensen/harness/issues/14)), adds generic `release` and `publish` skills backed by `.wiki/development.md` runbooks ([#15](https://github.com/bmartensen/harness/issues/15)), and updates self-checks for 3.0 and PowerShell ([#16](https://github.com/bmartensen/harness/issues/16)). **2.1**: renamed `grill-me` to `decide` (#11) and clarified `.claude/settings.json` (#10). **2.0**: `develop` as default branch (#6), private repositories (#7), Claude Code attribution off (#8). **1.1**: uniform label set (#3). **1.0**: initial extraction from My Audio (#1).
 
 ## Implemented state
 
-The harness-owned files (policy, pointer files, skills with Claude Code adapters, the wiki rule pages and `.agents/harness.md`) are at the root and used by this repository itself. `skeleton/` holds the starters for project-owned files. Adoption and updates are the Git steps in [.agents/harness.md](../.agents/harness.md).
+The harness-owned Core files (lean `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, five canonical skills with Claude Code adapters, Core wiki rule pages and `.agents/harness.md`) and optional module files (`.wiki/interface-text.md`, `.wiki/store-listings.md`, `.wiki/signing-and-devices.md`) sit at the root at their target paths and are used by this repository itself. `skeleton/` holds Core project-owned starters and `skeleton-modules/` holds optional module starters. Adoption and updates are pure Git steps in [.agents/harness.md](../.agents/harness.md).
 
 ## Verification
 
-The checks in [development](development.md): the harness-owned paths exist, the Claude Code adapters match the canonical skills, the skeleton holds only placeholders, a Gitleaks scan and an adoption into a scratch copy of a repository.
+The checks in [development](development.md) (Windows PowerShell and POSIX): every Core and module path exists, the adoption checkout command matches the Core list, Claude Code adapters match all five canonical skills, Gitleaks scans pass, and a trial adoption into a scratch repository succeeds.
 
 ## Known limits
 
 - Client discovery paths were verified against the client documentation, not by an interactive run in every client.
-- GNU tar reports each project file it keeps during adoption as an error and exits with status 2; the result is still correct. The `tar` of Windows keeps them silently.
+- GNU `tar` reports each project file it keeps during adoption as an error and exits with status 2; the result is still correct. Windows `tar` keeps them silently.

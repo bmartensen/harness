@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">harness mark</title>
+  <style>
+    .bg { fill: #161b22; stroke: #30363d; }
+    .rail { stroke: #f0f6fc; }
+    .pin { fill: #2f81f7; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f6f8fa; stroke: #d0d7de; }
+      .rail { stroke: #1f2328; }
+      .pin { fill: #0969da; }
+    }
+  </style>
+  <rect x="4" y="4" width="56" height="56" rx="12" class="bg" stroke-width="1.5"/>
+  <rect x="14" y="16" width="16" height="32" rx="6" class="rail" stroke-width="3.5"/>
+  <rect x="34" y="16" width="16" height="32" rx="6" class="rail" stroke-width="3.5"/>
+  <rect x="24" y="27" width="16" height="10" rx="3" class="pin"/>
+</svg>

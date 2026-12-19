@@ -16,7 +16,7 @@ Save the session's work on `develop` proportionally to its scope: reconcile docs
 3. **Wiki, changelog and issues (full wrap; targeted only for small fixes).**
    - Reconcile `.wiki/app-requirements.md` (agreed behavior), newest dated group of `.wiki/decisions.md` (durable choices) and `.wiki/current-work.md` (product state, verification coverage and known limits — public wiki: never personal test runs, device state or session logs).
    - Add user-visible changes to `CHANGELOG.md` and fix wiki contradictions.
-   - Identify completed issues for `Closes #<n>`. If a larger change lacks an issue, note it briefly and offer to open one rather than blocking a routine save unless the user prefers strict ticket-first enforcement.
+   - Identify completed issues for `Closes #<n>`. If a larger change has no issue yet, note it briefly and offer to open one.
 4. **Verify.** Run the relevant checks from `.wiki/development.md` (section `Checks`) plus any project hook steps from `.agents/extensions/wrap.md`. If a check cannot run, state exactly why.
 5. **Review.** Inspect `git status --short` and the full diff. Mention unrelated pre-existing changes without reverting them. Flag unintended edits to harness-owned files (`.agents/harness.md`). Stage only intended files and check the staged list for secrets, personal data and build artifacts.
 6. **Commit.** Write a concise English commit message with `Closes #<n>` lines where applicable. Include wiki updates in the same commit as the implementation they describe. Add no agent/model authorship credits or trailers. Never create version tags here.

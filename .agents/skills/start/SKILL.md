@@ -5,7 +5,7 @@ description: Start a repository work session with a compact, delta-focused orien
 
 # Start
 
-Give the user a crisp working picture of what changed and what to focus on next. Optional argument: an issue number (`#42`) or topic to orient on directly. Answer in the user's language.
+Give the user a short overview of what changed and what to focus on next. Optional argument: an issue number (`#42`) or topic to orient on directly. Answer in the user's language.
 
 ## Workflow
 

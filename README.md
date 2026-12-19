@@ -1,23 +1,29 @@
-<p align="center"><img src=".github/harness-flow.svg" alt="Claude Code, OpenAI Codex, Gemini CLI and Antigravity enter through CLAUDE.md, AGENTS.md and GEMINI.md into one harness, which provides the Core policy, five shared skills (start, decide, wrap, release, publish), optional modules, the wiki, GitHub Issues and the release flow develop, pull request, main and version tag." width="100%"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/harness-flow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/harness-flow-light.svg">
+    <img src=".github/harness-flow-light.svg" alt="Claude Code, OpenAI Codex, Gemini CLI and Antigravity share one Git-versioned setup split into harness-owned files (AGENTS.md, five skills, optional modules) and project-owned files (PROJECT_GUIDE.md, development runbooks, skill extensions, wiki and issues), flowing through start, decide, wrap, release and publish." width="100%">
+  </picture>
+</p>
 
 # harness
 
-Shared assistant harness for Claude Code, OpenAI Codex, Gemini CLI and Antigravity: a lean Core policy, five canonical skills, optional domain modules, update-safe project extensibility, wiki rules, GitHub conventions and a separated release/publish workflow. A repository adopts it by copying a tagged version and records which version it uses.
+Shared rules, skills and release workflow for Claude Code, OpenAI Codex, Gemini CLI and Antigravity. A repository copies a tagged version with Git and records that version in `.agents/harness.md`.
 
-## What it sets up
-
-- **One lean Core policy for every client.** `AGENTS.md` holds the shared Core rules directly (loaded immediately by Antigravity and Codex); `CLAUDE.md` and `GEMINI.md` import it alongside the project's own `PROJECT_GUIDE.md`.
-- **Five canonical skills.** `start` gives a delta briefing, `decide` settles decisions and opens execution-ready issues, `wrap` verifies and saves work on `develop` (proportionally or as a checkpoint), `release` prepares and tags a version on `main` without going live, and `publish` distributes a tagged release to project-defined channels. They live in `.agents/skills/`; Claude Code adapters in `.claude/skills/` delegate to them.
-- **Optional modules & update-safe extensibility.** Domain rules (`interface-text`, `store-listings`, `signing-and-devices`) are opt-in modules rather than Core ballast. Each repository defines its own `Checks`, `Release` and `Publish` runbooks in `.wiki/development.md` and optional per-skill hooks in `.agents/extensions/<skill>.md`, untouched by updates.
-- **A public wiki as the only project memory.** `.wiki/` holds current state, requirements and decisions (newest first), never personal state. Open work is GitHub Issues only.
-- **Releases through pull requests.** `develop` is the default branch and shows the current state; `main` holds released versions only. A release is a pull request `develop` → `main`, merged with a merge commit and tagged.
+| Part | Files | Role |
+|---|---|---|
+| Rules | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Shared Git, wiki, issue, safety and writing rules |
+| Skills | `.agents/skills/`, `.claude/skills/` | `start`, `decide`, `wrap`, `release`, `publish` |
+| Wiki & Issues | `.wiki/`, GitHub Issues | Product state, requirements and decisions in `.wiki/`; open work in Issues |
+| Optional modules | `.wiki/interface-text.md`, `.wiki/store-listings.md`, `.wiki/signing-and-devices.md` | Opt-in rules enabled in `PROJECT_GUIDE.md` |
+| Project files | `PROJECT_GUIDE.md`, `.wiki/development.md`, `.agents/extensions/` | Project rules, `Checks`/`Release`/`Publish` steps and skill hooks kept on updates |
 
 ## Adopt or update
 
-See [.agents/harness.md](.agents/harness.md): Core vs. optional module files, project-owned files, and the pure Git steps to adopt a version or update to a newer one. Adoption needs only Git and shows every change before anything is committed. Forks work the same way with their own URL.
+See [.agents/harness.md](.agents/harness.md) for file ownership and the Git steps to adopt a version or update to a newer tag. Forks use the same steps with their own URL.
 
-This repository uses the harness itself: the harness-owned Core and module files at the root are the ones a project copies, `skeleton/` and `skeleton-modules/` hold starters for project-owned files, and [.wiki](.wiki/README.md) records the harness's own decisions.
+This repository uses the harness itself: harness files sit at their target paths at the root, `skeleton/` and `skeleton-modules/` hold starters for project files, and [.wiki](.wiki/README.md) records the harness's own decisions.
 
-## Credits and license
+## License
 
-The harness was extracted from [My Audio](https://github.com/bmartensen/my-audio), where it grew. MIT license, see [LICENSE](LICENSE).
+Extracted from [My Audio](https://github.com/bmartensen/my-audio). MIT license, see [LICENSE](LICENSE).

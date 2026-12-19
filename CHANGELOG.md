@@ -2,6 +2,12 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 3.1
+
+- Add documentation discipline and direct-engineering rules to `AGENTS.md`: write short, complete prose at the reader's level, describe what is present, and omit minor polish or detail implications that belong in code.
+- Rewrite `README.md` concisely and replace the repository graphics with adaptive Light/Dark SVGs (`.github/harness-flow-dark.svg`, `.github/harness-flow-light.svg`) and the geometric mark (`.github/harness-mark.svg`).
+- **Project action:** copy the updated Core files.
+
 ## 3.0
 
 - **Lean Core policy in `AGENTS.md`:** `AGENTS_GUIDE.md` is folded directly into a concise, non-redundant `AGENTS.md` (~30 lines) covering universal Core rules only; `CLAUDE.md` and `GEMINI.md` import `@AGENTS.md` and `@PROJECT_GUIDE.md`. Antigravity and OpenAI Codex load the Core policy immediately without an extra file read.

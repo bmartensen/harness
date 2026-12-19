@@ -16,7 +16,8 @@ Shared core policy of the [harness](.agents/harness.md); project specifics, enab
 - **Respect & credit:** Follow `.wiki/collaboration.md`. Credit third-party work, preserve copyright/license notices and update license inventories alongside changes.
 - **Human responsibility:** Assistants are tools; keep code, docs and commit messages free of agent/model authorship credits or trailers.
 - **Language:** Conversations may be in any language; keep code comments, docs, wiki, skills and commit messages in English (preserving deliberate product localizations and upstream notices).
-- **Engineering:** Keep changes small and intentional; preserve unrelated user changes. Build, test, release and publish steps live in `.wiki/development.md` (do not assume tools on PATH or workstation paths). Report verification with its exact scope.
+- **Engineering:** Keep changes small and intentional; preserve unrelated user changes. Solve the stated problem directly without speculative abstractions or dead fallbacks; comments explain *why*, not *what*. Build, test, release and publish steps live in `.wiki/development.md` (do not assume tools on PATH or workstation paths). Report verification with its exact scope.
+- **Documentation discipline:** Write short, complete, plain prose at the reader's level. Describe what is present rather than what is absent or what changed in minor polish; omit implementation details and small refinements that do not matter for the bigger picture.
 
 ## Harness, Skills and Extensibility
 - **Skills:** Canonical workflows live in `.agents/skills/` (`start`, `decide`, `wrap`, `release`, `publish`); client entrypoints only delegate (`.agents/README.md`).

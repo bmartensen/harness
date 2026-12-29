@@ -3,7 +3,7 @@
 What is specific to the harness repository. The shared policy is `AGENTS.md`; this guide adds to it and states deliberate deviations with their reason. Knowledge belongs in `.wiki/`, open work in GitHub Issues.
 
 ## Product Direction
-- The harness is a shared assistant setup for Claude Code, OpenAI Codex, Gemini CLI and Antigravity: a lean Core policy, five canonical skills (`start`, `decide`, `wrap`, `release`, `publish`), wiki rules, optional harness modules, update-safe project extensibility, GitHub conventions and a release/publish workflow. Repositories adopt it by copying a tagged version ([harness](.agents/harness.md)); it is not a GitHub template repository, because a template has neither a version nor an update path.
+- The harness is a shared assistant setup for Claude Code, OpenAI Codex and Antigravity: a lean Core policy, four canonical skills (`ticket`, `decide`, `wrap`, `release`), wiki rules, optional harness modules, update-safe project extensibility, GitHub conventions and a release workflow. Repositories adopt it by copying a tagged version ([harness](.agents/harness.md)); it is not a GitHub template repository, because a template has neither a version nor an update path.
 - It stays generic: nothing in a harness-owned file, `skeleton/` or `skeleton-modules/` may name a product, a person's devices or workstation, or a path outside the repository. Project content belongs in the adopting repository's project-owned files.
 - It stays small. A rule earns its place in the Core when it applies to every repository; domain rules belong in optional modules, and project specifics belong in `PROJECT_GUIDE.md`, `.wiki/development.md` or `.agents/extensions/`.
 - No runtime and no script: adoption and updates are documented Git steps, so the harness works wherever Git runs.
@@ -20,7 +20,7 @@ What is specific to the harness repository. The shared policy is `AGENTS.md`; th
 
 ## Builds and Releases
 - There is nothing to build. Checks, release and publish steps are in `.wiki/development.md`.
-- The version is the `Harness version` line in `.agents/harness.md`, raised on `develop` together with the `CHANGELOG.md` entry. Tags are `v<major>.<minor>` (e.g. `v3.0`); a minor version changes harness-owned files compatibly, a major version needs project action beyond copying.
+- The version is the `Harness version` line in `.agents/harness.md`, raised on `develop` together with the `CHANGELOG.md` entry. Tags are `v<major>.<minor>` (e.g. `v3.0`); a minor version may add, rename or remove harness-owned files when the changelog names the steps; a major version changes how projects work or the format of project-owned files.
 
 ## Additional Rules
 - `skeleton/` (Core) and `skeleton-modules/` (optional modules) hold starters with `<placeholder>` values only, never content of a real project.

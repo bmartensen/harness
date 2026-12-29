@@ -2,6 +2,22 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 3.2
+
+- **New `ticket` skill:** creates a GitHub issue for a bug or feature and implements it locally (`ticket <description>`), works on existing issues (`ticket #<n>`) or lists open work (`ticket`). It stops before the commit.
+- **Optional worktrees:** tickets may be developed in Git worktrees so that several can run in parallel. `wrap` merges a ticket worktree into `develop` and removes it with its branch; `wrap all` does so for every ticket worktree.
+- **Safer `wrap`:** a Gitleaks scan and a review for private content run before every push. In a public repository a finding or a missing scanner stops the push.
+- **`release` includes publishing:** after the tag it offers the targets in `.wiki/development.md#publish`, each with its own confirmation. `release publish` distributes an existing tag. Claude Code and Codex no longer start `release` on their own.
+- **Shorter rules:** `AGENTS.md` is about a third smaller, says when each skill applies and replaces the `start` skill. Procedures are described once.
+- `decisions.md` keeps only decisions still in force; Git history is the archive.
+- Supported clients are Claude Code, OpenAI Codex and Antigravity.
+- **Project action:**
+  - Remove the replaced files: `git rm -r .agents/skills/start .claude/skills/start .agents/skills/publish .claude/skills/publish GEMINI.md`.
+  - If they exist, move `.agents/extensions/start.md` into `ticket.md` where still useful, and `.agents/extensions/publish.md` into `release.md`.
+  - Replace mentions of `start`, `publish` and `GEMINI.md` in `PROJECT_GUIDE.md`, `.wiki/` and project scripts. `Publish` sections in `.wiki/development.md` keep working unchanged.
+  - Install [Gitleaks](https://github.com/gitleaks/gitleaks) where a public repository is pushed from.
+  - If tickets will run in worktrees, note under `Setup` in `.wiki/development.md` what a fresh checkout needs before it builds.
+
 ## 3.1
 
 - Add documentation discipline and direct-engineering rules to `AGENTS.md`: write short, complete prose at the reader's level, describe what is present, and omit minor polish or detail implications that belong in code.

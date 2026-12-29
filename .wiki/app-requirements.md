@@ -24,6 +24,16 @@ One assistant setup for every repository of the maintainer and anyone who adopts
 - **Every project is versioned:** each release has a version, a tag and a changelog entry, websites included; there are no date-named releases.
 - **Private repositories (from 2.0):** where the GitHub plan offers no branch protection for a private repository, the protection rules apply by convention. A project may restrict pushes to named repository owners in `PROJECT_GUIDE.md`; both are settings of the project, not deviations.
 
+## Agreed for 3.2
+
+The sections above describe 3.1. [Milestone 3.2](https://github.com/bmartensen/harness/milestone/7) changes the following:
+
+- **Skills:** `ticket`, `decide`, `wrap` and `release`. `AGENTS.md` says when each applies and how to orient in a repository, which replaces `start`.
+- **`ticket`:** `ticket <description>` creates an issue and implements it locally, `ticket #<n>` works on an existing one, and `ticket` alone lists open issues and suggests one. It ends with verified, uncommitted changes.
+- **`wrap`:** scans for secrets and reviews for private content before every push to a public repository; a finding stops the push.
+- **`release`:** starts only on explicit request and, after the tag, offers the targets in `.wiki/development.md#publish`, each with its own confirmation. This replaces `publish`.
+- **Clients:** Claude Code, OpenAI Codex and Antigravity.
+
 ## Adoption and updates
 
 - `.agents/harness.md` lists the harness-owned files and records the version in use; it is itself harness-owned, so copying a version records it.

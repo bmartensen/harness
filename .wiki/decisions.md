@@ -2,6 +2,18 @@
 
 Newest dated group first. Entries describe choices that currently govern the harness, each with its reason; detailed rules belong in the pages they govern. A superseded decision is folded into its replacement.
 
+## 2026-12-29
+
+Agreed for [3.2](https://github.com/bmartensen/harness/milestone/7); until it is released, the 3.1 rules below apply.
+
+- **Four skills: `ticket`, `decide`, `wrap`, `release` (3.2):** current clients and models orient themselves from the policy and Git state, so `start` gives way to a short rule in `AGENTS.md`. The missing step was the one from request to change: `ticket` creates or picks up an issue, implements it locally, verifies it and stops before the commit. Invoking it authorizes creating the issue; it asks first about vulnerabilities or private content in a public repository (#20).
+- **One ticket per checkout (3.2):** all work lands on `develop`, so two assistants in one checkout would mix their changes. Parallel work uses separate Git worktrees (#20).
+- **Scan before every public push (3.2):** a push to `develop` publishes at once, so `wrap` runs the secret scan and the review for private content before it. With clean checks `wrap` pushes without a second question, because invoking it is the authorization (#21).
+- **`release` includes publishing and starts only on request (3.2):** publishing is mostly a project checklist that follows the tag, so `release` offers the documented targets, each with its own confirmation. This replaces the separate `publish` skill from 3.0. Client settings block automatic starts where they exist, because a setting holds more reliably than prose (#22).
+- **Each rule in one place (3.2):** repeated procedures cost context and drift apart. `decisions.md` keeps only decisions that still govern; Git history is the archive (#23).
+- **Minor versions may remove harness files (3.2):** the changelog names the steps, as 2.1 already did. A major version changes how projects work or the format of project-owned files (#23).
+- **Client entrypoints follow the clients in use (3.2):** `GEMINI.md` goes if Antigravity loads the policy without it. `CLAUDE.md` stays, because Claude Code cannot read `AGENTS.md` directly in every session (#24).
+
 ## 2026-12-19
 
 - **Documentation discipline and plain front page (3.1):** AI assistants often bloat documentation with minor polish, implementation implications and negative punchlines ("no X, no Y"). `AGENTS.md` now requires short, complete prose at the reader's level that describes what is present and leaves small refinements in code; `README.md` follows that standard directly and uses handcrafted adaptive Light/Dark SVGs (Safety Buckle mark + Swiss Technical Card) (#18).

@@ -10,7 +10,7 @@ The current state of the harness. Open work is in [GitHub Issues](https://github
 
 ## Release
 
-**Harness 3.2**, tag `v3.2` on `main`. `develop` holds the changes for 4.0: the wiki becomes an Open Knowledge Format (OKF) bundle.
+**Harness 4.0**, tag `v4.0` on `main` (milestone [4.0](https://github.com/bmartensen/harness/milestone/8)): the wiki is an Open Knowledge Format (OKF) bundle with a type, title and description on every page.
 
 ## Implemented state
 

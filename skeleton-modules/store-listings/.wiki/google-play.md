@@ -1,3 +1,9 @@
+---
+type: Store Listing
+title: Google Play
+description: Every Play Console field and listing text of the current release.
+---
+
 # Google Play
 
 Everything Play Console asks for when publishing <product>, in the order of its pages. Rules for this page: [store listings](store-listings.md). Delete this page if the project is not on Google Play.

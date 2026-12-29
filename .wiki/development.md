@@ -1,3 +1,9 @@
+---
+type: Runbook
+title: Development
+description: Commands to check, release and publish the harness.
+---
+
 # Development
 
 How to verify, release and publish the harness. Rules for branches, releases and verification are in [repository rules](repository-rules.md). There is nothing to build.
@@ -28,7 +34,15 @@ $modulePaths = @('.wiki/interface-text.md', '.wiki/store-listings.md', '.wiki/si
 Select-String -Path .claude/skills/*/SKILL.md -Pattern "^disable-model-invocation: true" | ForEach-Object { $_.Path }
 Get-Content .agents/skills/release/agents/openai.yaml
 
-# 4. No secrets in history or tree
+# 4. Wiki pages and starters have type, title and description and are listed in their index
+Get-ChildItem .wiki/*.md, skeleton/.wiki/*.md, skeleton-modules/*/.wiki/*.md | Where-Object Name -ne 'index.md' | ForEach-Object {
+  $front = [regex]::Match((Get-Content $_ -Raw), '\A---\r?\n(.*?\n)---\r?\n', 'Singleline').Groups[1].Value
+  foreach ($key in 'type', 'title', 'description') { if ($front -notmatch "(?m)^${key}: \S") { "missing ${key}: $_" } }
+  $index = Join-Path $_.DirectoryName 'index.md'
+  if ((Test-Path $index) -and -not (Select-String -Path $index -SimpleMatch -Pattern "]($($_.Name))" -Quiet)) { "not in index: $_" }
+}
+
+# 5. No secrets in history or tree
 gitleaks git --redact .
 gitleaks dir --redact .
 ```
@@ -52,12 +66,23 @@ done
 grep -l "^disable-model-invocation: true" .claude/skills/*/SKILL.md
 cat .agents/skills/release/agents/openai.yaml
 
-# 4. No secrets in history or tree
+# 4. Wiki pages and starters have type, title and description and are listed in their index
+for p in .wiki/*.md skeleton/.wiki/*.md skeleton-modules/*/.wiki/*.md; do
+  test "${p##*/}" = index.md && continue
+  front=$(tr -d '\r' < "$p" | awk 'NR==1 && $0!="---" {exit} NR>1 && $0=="---" {exit} NR>1')
+  for k in type title description; do
+    echo "$front" | grep -q "^$k: ." || echo "missing $k: $p"
+  done
+  index="${p%/*}/index.md"
+  test ! -e "$index" || grep -qF "](${p##*/})" "$index" || echo "not in index: $p"
+done
+
+# 5. No secrets in history or tree
 gitleaks git --redact .
 gitleaks dir --redact .
 ```
 
-Expected results: check 1 prints nothing, check 2 prints `1`, check 3 prints only the `release` adapter and `allow_implicit_invocation: false`, and both Gitleaks scans report no leaks. Also review changed files to ensure `skeleton/`, `skeleton-modules/` and harness-owned files contain no product, person or workstation specifics (see [PROJECT_GUIDE.md](../PROJECT_GUIDE.md)).
+Expected results: check 1 prints nothing, check 2 prints `1`, check 3 prints only the `release` adapter and `allow_implicit_invocation: false`, check 4 prints nothing, and both Gitleaks scans report no leaks. Also review changed files to ensure `skeleton/`, `skeleton-modules/` and harness-owned files contain no product, person or workstation specifics (see [PROJECT_GUIDE.md](../PROJECT_GUIDE.md)).
 
 ## Release
 
@@ -65,7 +90,7 @@ Steps run on `develop` by `release` before opening `Release <version>`:
 
 1. Raise `Harness version` in [.agents/harness.md](../.agents/harness.md) and update [CHANGELOG.md](../CHANGELOG.md) (naming every project action) and [current work](current-work.md).
 2. Run all commands in [Checks](#checks).
-3. **Trial adoption:** adopt the candidate into a scratch copy of a repository (a temporary folder outside any working checkout) using the steps in [.agents/harness.md](../.agents/harness.md) with `git fetch <path of this checkout> develop`. Verify Core files, optional module checkout, kept project files, and `git diff --staged`.
+3. **Trial adoption:** adopt the candidate into a scratch copy of a repository (a temporary folder outside any working checkout) using the steps in [.agents/harness.md](../.agents/harness.md) with `git fetch <path of this checkout> develop`. Verify Core files, optional module checkout, kept project files, wiki front matter and index, and `git diff --staged`.
 4. Complete the [publication audit](publication-checks.md#audit).
 
 ## Publish

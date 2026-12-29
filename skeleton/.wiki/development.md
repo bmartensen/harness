@@ -1,3 +1,9 @@
+---
+type: Runbook
+title: Development
+description: Setup, checks, release and publish runbooks.
+---
+
 # Development
 
 Project runbooks for setup, checks, releases and publishing of <product>. Rules for branches, releases and verification are in [repository rules](repository-rules.md). The `ticket`, `wrap` and `release` skills read the sections below directly.

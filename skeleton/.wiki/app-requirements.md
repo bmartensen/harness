@@ -1,3 +1,9 @@
+---
+type: Requirements
+title: Product requirements
+description: Agreed product behavior and explicit exclusions.
+---
+
 # Product requirements
 
 Agreed behavior of <product>; open work is tracked in [issues](https://github.com/<owner>/<repo>/issues). Proposals are marked as such and are not commitments.

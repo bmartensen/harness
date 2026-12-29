@@ -1,9 +1,20 @@
+---
+type: Decisions
+title: Durable decisions
+description: Choices that currently govern the harness and their reasons, newest first.
+---
+
 # Durable decisions
 
 Newest dated group first. Entries describe choices that currently govern the harness, each with its reason; detailed rules belong in the pages they govern. A superseded decision is folded into its replacement or removed; Git history is the archive.
 
 ## 2026-12-29
 
+- **The wiki is an Open Knowledge Format bundle (4.0):** the wiki already consisted of Markdown pages, ordinary links and an index. Front matter with type and description lets assistants pick pages without opening each one, and an open format lets other tools read the wiki. It is a major version because the format of project-owned pages changes (#26).
+- **Only the OKF fields that pay for their upkeep (4.0):** `type`, `title` and `description` are required, `status` marks exceptions. Provenance, verification and expiry fields stay optional, because stale values would mislead. There is no `log.md`, because Git, the changelog and this page already hold the history (#26).
+- **A short list of page types (4.0):** seven types cover the harness pages, starters and usual project topics, so the same kind of page has the same type in every repository. OKF accepts any type, so projects may add their own (#26).
+- **One index, `index.md` (4.0):** OKF reserves this name. GitHub does not show it automatically when the folder is opened, so links point to the file; a second index for GitHub would drift (#26).
+- **OKF applies to `.wiki/` only (4.0):** clients and GitHub define the format of the policy, skills, front page and changelog. Links from the wiki to these files leave the bundle: they work on GitHub and in editors, but strict OKF tools do not follow them. OKF tools also skip folders whose names start with a dot, so they are pointed at `.wiki/` itself (#26).
 - **Four skills: `ticket`, `decide`, `wrap`, `release` (3.2):** current clients and models orient themselves from the policy and Git state, so a short rule in `AGENTS.md` replaces `start`. The missing step was the one from request to change: `ticket` creates or picks up an issue, implements it locally, verifies it and stops before the commit. Invoking it authorizes creating the issue; it asks first about vulnerabilities or private content in a public repository (#20).
 - **Worktrees are optional and temporary (3.2):** parallel tickets need separate checkouts, because two assistants in one checkout mix their changes; a single ticket is simpler on `develop`. `wrap` merges and removes ticket worktrees so that nobody has to do it by hand or remember it. It rebases the unpushed local branch and merges it as a fast-forward, which keeps the history of `develop` linear, and it never forces a removal, so unmerged work survives (#20).
 - **Scan before every public push (3.2):** a push to `develop` publishes at once, so `wrap` runs the secret scan and the review for private content before it. With clean checks `wrap` pushes without a second question, because invoking it is the authorization (#21).

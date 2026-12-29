@@ -1,3 +1,9 @@
+---
+type: Store Listing
+title: Microsoft Store
+description: Every Partner Center field and listing text of the current submission.
+---
+
 # Microsoft Store
 
 Everything Partner Center asks for when submitting <product>, in the order of its pages. Rules for this page: [store listings](store-listings.md). Delete this page if the project is not in the Microsoft Store.

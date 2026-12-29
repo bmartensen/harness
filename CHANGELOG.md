@@ -2,6 +2,17 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 4.0
+
+- **The wiki uses the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF) 0.3:** every page starts with `type`, `title` and `description`, so assistants and viewers can choose pages without opening each one. Drafts and outdated pages are marked with `status`.
+- **New index `.wiki/index.md`:** it replaces `.wiki/README.md`, declares the format and lists every page with its description.
+- [Wiki pages](.wiki/repository-rules.md#wiki-pages) describes the fields and page types. `ticket`, `decide` and `wrap` follow it when they change the wiki.
+- **Project action:**
+  - Rename the index with `git mv .wiki/README.md .wiki/index.md`. Give it the front matter and list format of `skeleton/.wiki/index.md` (`git show FETCH_HEAD:skeleton/.wiki/index.md`).
+  - Add front matter to every project-owned wiki page: `current-work.md` (`Status`), `app-requirements.md` (`Requirements`), `decisions.md` (`Decisions`), `development.md` (`Runbook`), store pages (`Store Listing`) and all other pages (usually `Reference`). The harness-owned pages already have it.
+  - Replace `.wiki/README.md` in `README.md`, `CHANGELOG.md`, `PROJECT_GUIDE.md`, `.github/`, `.agents/extensions/`, wiki pages and project scripts, and update links to it from outside the repository. `git grep -nE "wiki/README|\(README\.md"` finds them.
+  - Adjust project scripts that read wiki pages and expect the heading in the first line.
+
 ## 3.2
 
 - **New `ticket` skill:** creates a GitHub issue for a bug or feature and implements it locally (`ticket <description>`), works on existing issues (`ticket #<n>`) or lists open work (`ticket`). It stops before the commit.

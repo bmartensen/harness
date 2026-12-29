@@ -2,18 +2,18 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/harness-flow-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/harness-flow-light.svg">
-    <img src=".github/harness-flow-light.svg" alt="Claude Code, OpenAI Codex, Gemini CLI and Antigravity share one Git-versioned setup split into harness-owned files (AGENTS.md, five skills, optional modules) and project-owned files (PROJECT_GUIDE.md, development runbooks, skill extensions, wiki and issues), flowing through start, decide, wrap, release and publish." width="100%">
+    <img src=".github/harness-flow-light.svg" alt="Claude Code, OpenAI Codex and Antigravity share one setup. Work flows through four skills: decide and ticket work locally, wrap saves to develop, release publishes a tagged version from main." width="100%">
   </picture>
 </p>
 
 # harness
 
-Shared rules, skills and release workflow for Claude Code, OpenAI Codex, Gemini CLI and Antigravity. A repository copies a tagged version with Git and records that version in `.agents/harness.md`.
+Shared rules, skills and release workflow for Claude Code, OpenAI Codex and Antigravity. A repository copies a tagged version with Git and records that version in `.agents/harness.md`.
 
 | Part | Files | Role |
 |---|---|---|
-| Rules | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Shared Git, wiki, issue, safety and writing rules |
-| Skills | `.agents/skills/`, `.claude/skills/` | `start`, `decide`, `wrap`, `release`, `publish` |
+| Rules | `AGENTS.md`, `CLAUDE.md` | Shared Git, wiki, issue, safety and writing rules |
+| Skills | `.agents/skills/`, `.claude/skills/` | `ticket`, `decide`, `wrap`, `release` |
 | Wiki & Issues | `.wiki/`, GitHub Issues | Product state, requirements and decisions in `.wiki/`; open work in Issues |
 | Optional modules | `.wiki/interface-text.md`, `.wiki/store-listings.md`, `.wiki/signing-and-devices.md` | Opt-in rules enabled in `PROJECT_GUIDE.md` |
 | Project files | `PROJECT_GUIDE.md`, `.wiki/development.md`, `.agents/extensions/` | Project rules, `Checks`/`Release`/`Publish` steps and skill hooks kept on updates |

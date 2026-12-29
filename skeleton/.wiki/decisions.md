@@ -1,6 +1,6 @@
 # Durable decisions
 
-Newest dated group first. Entries describe choices that currently govern the project, each with its reason; detailed behavior belongs in requirements and topic pages. A superseded decision is folded into its replacement.
+Newest dated group first. Entries describe choices that currently govern the project, each with its reason; detailed behavior belongs in requirements and topic pages. A superseded decision is folded into its replacement or removed; Git history is the archive.
 
 ## <YYYY-MM-DD>
 

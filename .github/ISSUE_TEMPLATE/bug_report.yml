@@ -13,7 +13,7 @@ body:
     id: client
     attributes:
       label: Assistant client
-      description: Claude Code, OpenAI Codex, Gemini CLI, Antigravity or another, with its version if known.
+      description: Claude Code, OpenAI Codex, Antigravity or another, with its version if known.
   - type: textarea
     id: steps
     attributes:

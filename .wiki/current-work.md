@@ -4,7 +4,7 @@ The current state of the harness. Open work is in [GitHub Issues](https://github
 
 ## Release
 
-**Harness 3.1**, tag `v3.1` on `main`. `develop` holds the changes for [3.2](https://github.com/bmartensen/harness/milestone/7): the `ticket` skill, optional worktrees, a secret scan before every public push, and `release` with publishing.
+**Harness 3.2**, tag `v3.2` on `main` (milestone [3.2](https://github.com/bmartensen/harness/milestone/7)): the `ticket` skill, optional worktrees, a secret scan before every public push, and `release` with publishing.
 
 ## Implemented state
 

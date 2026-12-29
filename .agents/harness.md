@@ -1,6 +1,6 @@
 # Harness
 
-**Harness version: 3.1**
+**Harness version: 3.2**
 
 This repository uses the shared assistant harness from [github.com/bmartensen/harness](https://github.com/bmartensen/harness): one lean Core policy for several assistant clients, four canonical skills (`ticket`, `decide`, `wrap`, `release`), optional harness modules, update-safe project extensibility, a public wiki as the only project memory, GitHub Issues as the only list of open work, and releases from `develop` to `main` through pull requests. The harness is copied in at a tagged version; the line above records which one. This file is harness-owned, so an update replaces it and with it the recorded version.
 

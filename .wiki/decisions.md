@@ -8,6 +8,10 @@ description: Choices that currently govern the harness and their reasons, newest
 
 Newest dated group first. Entries describe choices that currently govern the harness, each with its reason; detailed rules belong in the pages they govern. A superseded decision is folded into its replacement or removed; Git history is the archive.
 
+## 2026-12-31
+
+- **Ticket drafts are ignored by two exact names (4.1):** drafts in `.tickets/` may hold private content, and an untracked file is easily committed and published by accident. `.ticket/` covers the likely misspelling; a pattern such as `.ticket*/` could hide other folders. `.gitignore` is project-owned, because all other ignore rules depend on the project (#28).
+
 ## 2026-12-29
 
 - **The wiki is an Open Knowledge Format bundle (4.0):** the wiki already consisted of Markdown pages, ordinary links and an index. Front matter with type and description lets assistants pick pages without opening each one, and an open format lets other tools read the wiki. It is a major version because the format of project-owned pages changes (#26).

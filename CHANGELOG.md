@@ -2,6 +2,13 @@
 
 Changes by released version, newest first, as an adopting repository sees them. Each entry names what an update requires beyond copying the harness-owned files. How to adopt and update: [harness](.agents/harness.md).
 
+## 4.1
+
+- **Local ticket drafts stay out of Git:** `.tickets/` holds drafts that a person or a tool writes as Markdown files and an assistant picks up when pointed to them. The new starter `skeleton/.gitignore` ignores `.ticket/` and `.tickets/`, and [issues](.wiki/repository-rules.md#issues) describes the rule. Open work still lives only in GitHub Issues.
+- **Project action:**
+  - Add the lines `.ticket/` and `.tickets/` to the project's `.gitignore`, or create it from the starter (`git show FETCH_HEAD:skeleton/.gitignore`).
+  - Check with `git ls-files .ticket .tickets` that nothing in these folders is already tracked. Ignoring does not affect tracked files.
+
 ## 4.0
 
 - **The wiki uses the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF) 0.3:** every page starts with `type`, `title` and `description`, so assistants and viewers can choose pages without opening each one. Drafts and outdated pages are marked with `status`.

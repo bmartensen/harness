@@ -10,7 +10,7 @@ The current state of the harness. Open work is in [GitHub Issues](https://github
 
 ## Release
 
-**Harness 4.0**, tag `v4.0` on `main` (milestone [4.0](https://github.com/bmartensen/harness/milestone/8)): the wiki is an Open Knowledge Format (OKF) bundle with a type, title and description on every page.
+**Harness 4.1**, tag `v4.1` on `main` (milestone [4.1](https://github.com/bmartensen/harness/milestone/9)): local ticket drafts in `.tickets/` stay out of Git.
 
 ## Implemented state
 
